@@ -1,0 +1,338 @@
+.assignment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.assignment-card,
+.placeholder-card,
+.empty-state {
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.assignment-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  padding: 1.35rem;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.assignment-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(37, 99, 235, 0.24);
+  box-shadow: var(--shadow-soft);
+}
+
+.assignment-card--muted {
+  background: linear-gradient(180deg, #ffffff, #f9fafb);
+}
+
+.assignment-card__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.assignment-card__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--color-primary-soft);
+  font-size: 1.75rem;
+}
+
+.assignment-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.assignment-card p {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.assignment-card__subtitle {
+  margin: 0.4rem 0 0.7rem;
+  color: var(--color-primary) !important;
+  font-weight: 800;
+}
+
+.status-pill,
+.placeholder-card__badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.status-pill--muted {
+  color: var(--color-muted);
+  background: #f3f4f6;
+}
+
+.placeholder-page {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 190px);
+}
+
+.placeholder-card,
+.empty-state {
+  width: min(680px, 100%);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.placeholder-card h2,
+.empty-state h3 {
+  margin: 1rem 0 0;
+}
+
+.placeholder-card .button {
+  margin-top: 1.5rem;
+}
+
+.empty-state {
+  margin-top: 1.25rem;
+}
+
+.empty-state span {
+  font-size: 3rem;
+}
+
+.empty-state p {
+  color: var(--color-muted);
+}
+
+@media (max-width: 1100px) {
+  .assignment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.page-heading--with-action {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: none;
+}
+
+.form-card {
+  display: grid;
+  gap: 1.25rem;
+  border: 1px solid rgba(229, 231, 235, 0.92);
+  border-radius: var(--radius-large);
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-grid label,
+.form-card label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.form-card input,
+.form-card select,
+.form-card textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  color: var(--color-text);
+  background: #fbfdff;
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus,
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.form-grid textarea {
+  resize: vertical;
+}
+
+.form-grid__full {
+  grid-column: 1 / -1;
+}
+
+.zodiac-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.zodiac-card,
+.user-card {
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.zodiac-card:hover,
+.user-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.25);
+  box-shadow: var(--shadow-soft);
+}
+
+.zodiac-card {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.2rem;
+}
+
+.zodiac-card--feature img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.zodiac-card h3,
+.user-card h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+.zodiac-card p:not(.eyebrow),
+.user-card p {
+  margin: 0.45rem 0 0;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.user-card {
+  overflow: hidden;
+}
+
+.user-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--color-primary-soft);
+}
+
+.user-card div {
+  padding: 1rem;
+}
+
+.user-card span {
+  display: inline-flex;
+  margin-top: 0.8rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.success-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 1rem 0;
+  border: 1px solid rgba(34, 197, 94, 0.24);
+  border-radius: var(--radius-medium);
+  padding: 1rem;
+  color: #166534;
+  background: #dcfce7;
+  box-shadow: var(--shadow-card);
+}
+
+.success-message p {
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .assignment-grid,
+  .user-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zodiac-results {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-heading--with-action {
+    flex-direction: column;
+  }
+
+  .form-grid,
+  .form-grid--three,
+  .zodiac-results {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .assignment-grid,
+  .user-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-card {
+    min-height: 280px;
+  }
+
+  .success-message {
+    flex-direction: column;
+  }
+}
